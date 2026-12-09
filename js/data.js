@@ -18,7 +18,7 @@ window.POINTSPLAN_DATA = {
         "2x pts on travel, transit & gas in Canada",
         "1:1 transfer to Aeroplan & British Airways Avios"
       ],
-      applyUrl: "#affiliate-cobalt",
+      applyUrl: "https://www.americanexpress.com/en-ca/credit-cards/cobalt-card/",
       relatedArticleSlug: "aeroplan-sweet-spots-canada"
     },
     {
@@ -36,7 +36,7 @@ window.POINTSPLAN_DATA = {
         "NEXUS application fee rebate up to $100 CAD",
         "Preferred pricing on Aeroplan flight rewards"
       ],
-      applyUrl: "#affiliate-td-aeroplan",
+      applyUrl: "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card",
       relatedArticleSlug: "aeroplan-sweet-spots-canada"
     },
     {
@@ -54,7 +54,7 @@ window.POINTSPLAN_DATA = {
         "5x pts on dining, groceries & entertainment",
         "Redeem 10,000 pts = $100 toward any travel purchase"
       ],
-      applyUrl: "#affiliate-scotia-gold",
+      applyUrl: "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/gold-card.html",
       relatedArticleSlug: "no-fx-fee-cards-canada"
     },
     {
@@ -64,7 +64,7 @@ window.POINTSPLAN_DATA = {
       program: "Avion Rewards",
       badge: "Flexible Airline Transfers",
       annualFee: "$120",
-      welcomeBonus: "Up to 35,000 Avion pts",
+      welcomeBonus: "Up to 55,000 Avion pts",
       pointValueCents: 2.0,
       earnHighlights: [
         "1.25x pts on eligible travel purchases",
@@ -72,7 +72,7 @@ window.POINTSPLAN_DATA = {
         "Fixed-point Air Travel Redemption Schedule for North America",
         "Comprehensive out-of-province emergency medical & trip cancellation"
       ],
-      applyUrl: "#affiliate-rbc-avion",
+      applyUrl: "https://www.rbcroyalbank.com/credit-cards/travel/rbc-avion-visa-infinite.html",
       relatedArticleSlug: "avios-transfer-bonuses-guide"
     }
   ],
