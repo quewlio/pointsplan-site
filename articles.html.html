@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles &amp; Travel Guides — PointsPlan Canada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { violet: '#5828F5', indigo: '#190B4D', lavender: '#EDE8FF' } },
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'], mono: ['Space Grotesk', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 font-display font-extrabold text-xl text-brand-indigo">
+        <span class="w-9 h-9 rounded-xl bg-brand-violet text-white flex items-center justify-center"><i data-lucide="send" class="w-4 h-4"></i></span>
+        <span>Points<span class="text-brand-violet">Plan</span></span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html" class="hover:text-brand-violet">Home</a>
+        <a href="articles.html" class="text-brand-violet font-semibold">Articles &amp; Guides</a>
+        <a href="index.html#shortform" class="hover:text-brand-violet">Short-Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-12">
+    <div class="max-w-2xl mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-violet">Knowledge Base</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-indigo mt-1">Canadian Points &amp; Award Travel Guides</h1>
+      <p class="text-slate-600 mt-2">Filter by loyalty program or search redemption sweet spots, transfer bonuses, and card reviews.</p>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center mb-8">
+      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      <div class="relative sm:w-72">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="articleSearchInput" type="search" placeholder="Search guides (e.g., Aeroplan)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-brand-violet" />
+      </div>
+    </div>
+
+    <div id="allArticlesGrid" class="grid md:grid-cols-3 gap-6"></div>
+  </main>
+
+  <footer class="bg-brand-indigo text-slate-300 py-8 px-4 text-center text-xs">
+    PointsPlan Canada · Independent Credit Card &amp; Travel Rewards Hub
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
