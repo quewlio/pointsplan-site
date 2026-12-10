@@ -39,47 +39,113 @@ jobs:
           node -e '
             const fs = require("fs");
 
-            async function callGemini(model, prompt) {
-              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+            async function getAvailableModels(apiKey) {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+              const json = await res.json();
+              if (!res.ok || !json.models) {
+                throw new Error("Could not list Gemini models (check GEMINI_API_KEY): " + JSON.stringify(json));
+              }
+              const supported = json.models
+                .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+                .map(m => m.name.replace(/^models\//, ""));
+
+              const preferredOrder = [
+                "gemini-3.5-flash-lite",
+                "gemini-3.8-flash",
+                "gemini-4-hydrogen",
+                "gemini-4-neon",
+                "gemini-3.1-flash-lite",
+                "gemini-3-flash"
+              ];
+
+              const ordered = [
+                ...preferredOrder.filter(p => supported.includes(p)),
+                ...supported.filter(s => !preferredOrder.includes(s) && s.includes("flash") && !s.includes("image") && !s.includes("tts"))
+              ];
+
+              if (!ordered.length) {
+                throw new Error("No text generateContent models enabled for this key. Available: " + supported.join(", "));
+              }
+              return ordered;
+            }
+
+            async function callGemini(model, prompt, apiKey) {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   contents: [{ parts: [{ text: prompt }] }],
-                  generationConfig: { responseMimeType: "application/json" }
+                  generationConfig: {
+                    responseMimeType: "application/json",
+                    maxOutputTokens: 8192,
+                    temperature: 0.7,
+                    responseSchema: {
+                      type: "OBJECT",
+                      properties: {
+                        slug: { type: "STRING" },
+                        title: { type: "STRING" },
+                        excerpt: { type: "STRING" },
+                        category: { type: "STRING" },
+                        readTime: { type: "STRING" },
+                        publishedDate: { type: "STRING" },
+                        featured: { type: "BOOLEAN" },
+                        relatedCardId: { type: "STRING" },
+                        sections: {
+                          type: "ARRAY",
+                          items: {
+                            type: "OBJECT",
+                            properties: {
+                              heading: { type: "STRING" },
+                              body: { type: "STRING" }
+                            },
+                            required: ["heading", "body"]
+                          }
+                        }
+                      },
+                      required: ["slug", "title", "excerpt", "category", "readTime", "publishedDate", "featured", "relatedCardId", "sections"]
+                    }
+                  }
                 })
               });
               const json = await res.json();
-              return { ok: res.ok, status: res.status, json };
+              return { ok: res.ok, json };
             }
 
             async function run() {
-              if (!process.env.GEMINI_API_KEY) {
-                throw new Error("GEMINI_API_KEY secret is missing or empty.");
-              }
-              if (!fs.existsSync("BRAND_VOICE.md")) {
-                throw new Error("BRAND_VOICE.md was not found in the root of main.");
-              }
-              if (!fs.existsSync("js/data.js")) {
-                throw new Error("js/data.js was not found.");
-              }
+              const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+              if (!apiKey) throw new Error("GEMINI_API_KEY secret is missing or empty.");
+              if (!fs.existsSync("BRAND_VOICE.md")) throw new Error("BRAND_VOICE.md was not found in the root of main.");
+              if (!fs.existsSync("js/data.js")) throw new Error("js/data.js was not found.");
 
               const voice = fs.readFileSync("BRAND_VOICE.md", "utf8");
               const dataFile = fs.readFileSync("js/data.js", "utf8");
               const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-              const prompt = `You are writing an article for PointsPlan Canada. Follow this exact brand voice guide:\n\n${voice}\n\nWrite a detailed, accurate article about: "${process.env.TOPIC}".\nReturn ONLY valid JSON (no markdown fences) matching this exact structure:\n{\n  "slug": "url-friendly-slug-here",\n  "title": "Compelling Headline",\n  "excerpt": "2-sentence summary for the article card",\n  "category": "${process.env.CATEGORY}",\n  "readTime": "5 min read",\n  "publishedDate": "${today}",\n  "featured": true,\n  "relatedCardId": "${process.env.CARD_ID}",\n  "sections": [\n    { "heading": "Subheading 1", "body": "Paragraph text..." },\n    { "heading": "Subheading 2", "body": "Paragraph text..." },\n    { "heading": "Subheading 3", "body": "Paragraph text..." }\n  ]\n}`;
+              const prompt = `You are writing a concise, high-impact article for PointsPlan Canada. Follow this exact brand voice guide:\n\n${voice}\n\nWrite a practical, accurate article about: "${process.env.TOPIC}".\nSet category to "${process.env.CATEGORY}", publishedDate to "${today}", featured to true, and relatedCardId to "${process.env.CARD_ID}". Include 3 to 4 focused sections (around 100-150 words per section) with clear subheadings and concrete Canadian examples.`;
 
-              let result = await callGemini("gemini-4-hydrogen", prompt);
-              if (!result.ok) {
-                console.log("Primary model failed, trying fallback gemini-3.5-flash-lite:", JSON.stringify(result.json));
-                result = await callGemini("gemini-3.5-flash-lite", prompt);
-              }
-              if (!result.ok || !result.json.candidates) {
-                throw new Error("Gemini API Error: " + JSON.stringify(result.json));
+              const candidateModels = await getAvailableModels(apiKey);
+              let result = null;
+
+              for (const model of candidateModels) {
+                console.log("Trying model:", model);
+                const attempt = await callGemini(model, prompt, apiKey);
+                if (attempt.ok && attempt.json.candidates) {
+                  result = attempt;
+                  break;
+                }
+                console.log(`Model ${model} failed:`, JSON.stringify(attempt.json));
               }
 
-              const articleText = result.json.candidates[0].content.parts[0].text;
-              const articleObj = JSON.parse(articleText);
+              if (!result) {
+                throw new Error("All candidate models failed for this API key.");
+              }
+
+              const rawText = result.json.candidates[0].content.parts[0].text
+                .replace(/^```json\s*/i, "")
+                .replace(/```\s*$/, "")
+                .trim();
+
+              const articleObj = JSON.parse(rawText);
 
               const articlesRegex = /(\s*articles:\s*\[)/;
               if (!articlesRegex.test(dataFile)) {
