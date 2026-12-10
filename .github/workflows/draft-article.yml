@@ -1,0 +1,85 @@
+name: Generate Draft Article PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Article topic or Canadian promo to cover'
+        required: true
+        default: 'Best Aeroplan transfer partner sweet spots from Toronto and Vancouver'
+      category:
+        description: 'Category (Aeroplan, Card Strategy, Transfer Partners)'
+        required: true
+        default: 'Aeroplan'
+      related_card_id:
+        description: 'Card ID (amex-cobalt, td-aeroplan-vi, scotia-gold-amex, rbc-avion-vi)'
+        required: true
+        default: 'amex-cobalt'
+  schedule:
+    # Optional: Runs every Monday at 8:00 AM EST (13:00 UTC)
+    - cron: '0 13 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate article in brand voice & inject into js/data.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPIC: ${{ github.event.inputs.topic || 'Weekly Canadian Credit Card & Aeroplan Transfer Bonus Roundup' }}
+          CATEGORY: ${{ github.event.inputs.category || 'Card Strategy' }}
+          CARD_ID: ${{ github.event.inputs.related_card_id || 'amex-cobalt' }}
+        run: |
+          node -e '
+            const fs = require("fs");
+
+            async function run() {
+              const voice = fs.readFileSync("BRAND_VOICE.md", "utf8");
+              const dataFile = fs.readFileSync("js/data.js", "utf8");
+              const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+              const prompt = `You are writing an article for PointsPlan Canada. Follow this exact brand voice guide:\n\n${voice}\n\nWrite a detailed, accurate article about: "${process.env.TOPIC}".\nReturn ONLY valid JSON (no markdown fences) matching this exact structure:\n{\n  "slug": "url-friendly-slug-here",\n  "title": "Compelling Headline",\n  "excerpt": "2-sentence summary for the article card",\n  "category": "${process.env.CATEGORY}",\n  "readTime": "5 min read",\n  "publishedDate": "${today}",\n  "featured": true,\n  "relatedCardId": "${process.env.CARD_ID}",\n  "sections": [\n    { "heading": "Subheading 1", "body": "Paragraph text..." },\n    { "heading": "Subheading 2", "body": "Paragraph text..." },\n    { "heading": "Subheading 3", "body": "Paragraph text..." }\n  ]\n}`;
+
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { responseMimeType: "application/json" }
+                })
+              });
+
+              const json = await res.json();
+              const articleText = json.candidates[0].content.parts[0].text;
+              const articleObj = JSON.parse(articleText);
+
+              // Insert the new article right after "articles: [" in js/data.js
+              const formattedEntry = "  articles: [\n    " + JSON.stringify(articleObj, null, 4).replace(/\n/g, "\n    ") + ",";
+              const updatedData = dataFile.replace("  articles: [", formattedEntry);
+
+              fs.writeFileSync("js/data.js", updatedData);
+              console.log("Drafted slug:", articleObj.slug);
+            }
+            run().catch(err => { console.error(err); process.exit(1); });
+          '
+
+      - name: Create Pull Request for Human Review
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "Draft article: ${{ github.event.inputs.topic || 'Weekly PointsPlan Roundup' }}"
+          branch: draft-article-review
+          delete-branch: true
+          title: "📝 Review Draft Article: ${{ github.event.inputs.topic || 'Weekly PointsPlan Roundup' }}"
+          body: |
+            ### Human Review Checklist
+            1. Click the **Cloudflare Pages Preview** link below to read the formatted article live on the site.
+            2. Verify Canadian credit card welcome bonuses, annual fees, and transfer ratios.
+            3. Edit `js/data.js` in the **Files changed** tab if you want to tweak any phrasing.
+            4. Click **Merge pull request** to publish to `pointsplan`!
