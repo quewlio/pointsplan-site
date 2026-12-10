@@ -39,6 +39,19 @@ jobs:
           node -e '
             const fs = require("fs");
 
+            async function callGemini(model, prompt) {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { responseMimeType: "application/json" }
+                })
+              });
+              const json = await res.json();
+              return { ok: res.ok, status: res.status, json };
+            }
+
             async function run() {
               if (!process.env.GEMINI_API_KEY) {
                 throw new Error("GEMINI_API_KEY secret is missing or empty.");
@@ -56,24 +69,18 @@ jobs:
 
               const prompt = `You are writing an article for PointsPlan Canada. Follow this exact brand voice guide:\n\n${voice}\n\nWrite a detailed, accurate article about: "${process.env.TOPIC}".\nReturn ONLY valid JSON (no markdown fences) matching this exact structure:\n{\n  "slug": "url-friendly-slug-here",\n  "title": "Compelling Headline",\n  "excerpt": "2-sentence summary for the article card",\n  "category": "${process.env.CATEGORY}",\n  "readTime": "5 min read",\n  "publishedDate": "${today}",\n  "featured": true,\n  "relatedCardId": "${process.env.CARD_ID}",\n  "sections": [\n    { "heading": "Subheading 1", "body": "Paragraph text..." },\n    { "heading": "Subheading 2", "body": "Paragraph text..." },\n    { "heading": "Subheading 3", "body": "Paragraph text..." }\n  ]\n}`;
 
-              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: prompt }] }],
-                  generationConfig: { responseMimeType: "application/json" }
-                })
-              });
-
-              const json = await res.json();
-              if (!res.ok || !json.candidates) {
-                throw new Error("Gemini API Error: " + JSON.stringify(json));
+              let result = await callGemini("gemini-4-hydrogen", prompt);
+              if (!result.ok) {
+                console.log("Primary model failed, trying fallback gemini-3.5-flash-lite:", JSON.stringify(result.json));
+                result = await callGemini("gemini-3.5-flash-lite", prompt);
+              }
+              if (!result.ok || !result.json.candidates) {
+                throw new Error("Gemini API Error: " + JSON.stringify(result.json));
               }
 
-              const articleText = json.candidates[0].content.parts[0].text;
+              const articleText = result.json.candidates[0].content.parts[0].text;
               const articleObj = JSON.parse(articleText);
 
-              // Match "articles: [" regardless of leading spaces
               const articlesRegex = /(\s*articles:\s*\[)/;
               if (!articlesRegex.test(dataFile)) {
                 throw new Error("Could not find articles: [ inside js/data.js");
@@ -98,9 +105,6 @@ jobs:
           body: |
             ### Human Review Checklist
             1. Click the **Cloudflare Pages Preview** link below to read the formatted article live on the site.
-            2. Verify Canadian credit card welcome bonuses, annual fees, and transfer ratios.
-            3. Edit `js/data.js` in the **Files changed** tab if you want to tweak any phrasing.
-            4. Click **Merge pull request** to publish to `pointsplan`!
             2. Verify Canadian credit card welcome bonuses, annual fees, and transfer ratios.
             3. Edit `js/data.js` in the **Files changed** tab if you want to tweak any phrasing.
             4. Click **Merge pull request** to publish to `pointsplan`!
