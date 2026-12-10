@@ -79,6 +79,34 @@ window.POINTSPLAN_DATA = {
 
   articles: [
     {
+        "slug": "best-aeroplan-transfer-partner-sweet-spots-toronto-vancouver",
+        "title": "Best Aeroplan Transfer Partner Sweet Spots from Toronto and Vancouver",
+        "excerpt": "Discover how Canadians in Toronto and Vancouver can maximize Amex Membership Rewards points by transferring 1:1 to Aeroplan for high-value flights.",
+        "category": "Aeroplan",
+        "readTime": "4 mins",
+        "publishedDate": "Dec 10, 2026",
+        "featured": true,
+        "relatedCardId": "amex-cobalt",
+        "sections": [
+            {
+                "heading": "Why Amex Membership Rewards to Aeroplan is the Best 1:1 Transfer",
+                "body": "Most Canadians leave thousands of points on the table by redeeming for low-value statement credits. Transferring your Amex Membership Rewards points 1:1 to Aeroplan completely changes the math. Instead of settling for a basic cash-back return, you can unlock incredible value on international flights. By pairing an everyday card like the Amex Cobalt with Aeroplan's partner network, you gain access to dozens of global airlines without paying hefty carrier surcharges on most routes."
+            },
+            {
+                "heading": "Toronto to Europe: The YYZ to LHR Sweet Spot",
+                "body": "Flying out of Pearson International Airport gives you fantastic access to Aeroplan partner airlines like Air Canada and Lufthansa. A standard Economy ticket from Toronto to London (YYZ to LHR) often starts around 35,000 to 40,000 Aeroplan points one-way plus modest taxes and fees. If you want to travel more comfortably with a young family or partner, look for partner airlines that offer exceptional business class redemptions starting at 60,000 points, turning a routine trip across the Atlantic into a truly relaxing experience."
+            },
+            {
+                "heading": "Vancouver to Asia: The YVR to NRT Sweet Spot",
+                "body": "For travellers based in Western Canada, Vancouver International Airport is the ultimate gateway to Asia. Utilizing Aeroplan points for a direct flight from Vancouver to Tokyo (YVR to NRT) on partners like All Nippon Airways (ANA) represents one of the best sweet spots in the entire program. Economy redemptions are remarkably reasonable, while premium cabin seats offer world-class service for a fraction of the cash price. It is the easiest way to stretch your everyday grocery and dining multipliers into a bucket-list vacation."
+            },
+            {
+                "heading": "Simplifying Your Redemptions Without Churning",
+                "body": "You do not need to become a hardcore card churner to make this work. By focusing your daily spending at Canadian grocery stores, gas stations, and restaurants using a card that earns Amex Membership Rewards, your points balance grows steadily in the background. When you are ready to travel, simply log into Air Canada's website, search using points instead of cash, and book your ideal itinerary. Keep it simple, focus on your family's travel goals, and enjoy the journey."
+            }
+        ]
+    },
+    {
       slug: "aeroplan-sweet-spots-canada",
       title: "7 Best Aeroplan Sweet Spots From Canada in 2026",
       excerpt: "How to stretch your Aeroplan points for lie-flat business class to Europe and Asia using distance-based partner charts and stopovers.",
