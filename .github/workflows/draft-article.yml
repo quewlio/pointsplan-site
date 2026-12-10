@@ -16,7 +16,6 @@ on:
         required: true
         default: 'amex-cobalt'
   schedule:
-    # Optional: Runs every Monday at 8:00 AM EST (13:00 UTC)
     - cron: '0 13 * * 1'
 
 permissions:
@@ -28,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Generate article in brand voice & inject into js/data.js
         env:
@@ -41,6 +40,16 @@ jobs:
             const fs = require("fs");
 
             async function run() {
+              if (!process.env.GEMINI_API_KEY) {
+                throw new Error("GEMINI_API_KEY secret is missing or empty.");
+              }
+              if (!fs.existsSync("BRAND_VOICE.md")) {
+                throw new Error("BRAND_VOICE.md was not found in the root of main.");
+              }
+              if (!fs.existsSync("js/data.js")) {
+                throw new Error("js/data.js was not found.");
+              }
+
               const voice = fs.readFileSync("BRAND_VOICE.md", "utf8");
               const dataFile = fs.readFileSync("js/data.js", "utf8");
               const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -57,21 +66,30 @@ jobs:
               });
 
               const json = await res.json();
+              if (!res.ok || !json.candidates) {
+                throw new Error("Gemini API Error: " + JSON.stringify(json));
+              }
+
               const articleText = json.candidates[0].content.parts[0].text;
               const articleObj = JSON.parse(articleText);
 
-              // Insert the new article right after "articles: [" in js/data.js
-              const formattedEntry = "  articles: [\n    " + JSON.stringify(articleObj, null, 4).replace(/\n/g, "\n    ") + ",";
-              const updatedData = dataFile.replace("  articles: [", formattedEntry);
+              // Match "articles: [" regardless of leading spaces
+              const articlesRegex = /(\s*articles:\s*\[)/;
+              if (!articlesRegex.test(dataFile)) {
+                throw new Error("Could not find articles: [ inside js/data.js");
+              }
+
+              const formattedEntry = JSON.stringify(articleObj, null, 4).replace(/\n/g, "\n    ");
+              const updatedData = dataFile.replace(articlesRegex, `$1\n    ${formattedEntry},`);
 
               fs.writeFileSync("js/data.js", updatedData);
-              console.log("Drafted slug:", articleObj.slug);
+              console.log("Successfully drafted slug:", articleObj.slug);
             }
             run().catch(err => { console.error(err); process.exit(1); });
           '
 
       - name: Create Pull Request for Human Review
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "Draft article: ${{ github.event.inputs.topic || 'Weekly PointsPlan Roundup' }}"
           branch: draft-article-review
@@ -80,6 +98,9 @@ jobs:
           body: |
             ### Human Review Checklist
             1. Click the **Cloudflare Pages Preview** link below to read the formatted article live on the site.
+            2. Verify Canadian credit card welcome bonuses, annual fees, and transfer ratios.
+            3. Edit `js/data.js` in the **Files changed** tab if you want to tweak any phrasing.
+            4. Click **Merge pull request** to publish to `pointsplan`!
             2. Verify Canadian credit card welcome bonuses, annual fees, and transfer ratios.
             3. Edit `js/data.js` in the **Files changed** tab if you want to tweak any phrasing.
             4. Click **Merge pull request** to publish to `pointsplan`!
