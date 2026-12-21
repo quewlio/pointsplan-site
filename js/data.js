@@ -79,6 +79,30 @@ window.POINTSPLAN_DATA = {
 
   articles: [
     {
+        "slug": "weekly-canadian-credit-card-aeroplan-transfer-bonus-roundup",
+        "title": "Weekly Canadian Credit Card & Aeroplan Transfer Bonus Roundup",
+        "excerpt": "Maximize your rewards this week by timing your bank point transfers to Aeroplan. Learn how to spot hidden value in transfer bonuses and when to hold your points for a higher return.",
+        "category": "Card Strategy",
+        "readTime": "4 minutes",
+        "publishedDate": "Dec 21, 2026",
+        "featured": true,
+        "relatedCardId": "amex-cobalt",
+        "sections": [
+            {
+                "heading": "Why Transfer Bonuses Change Everything",
+                "body": "Transfer bonuses are the secret weapon for Canadian travelers looking to bridge the gap between 'economy class' and 'business class' goals. When a program like Amex Membership Rewards or RBC Avion offers a 20% or 30% bonus on transfers to Aeroplan, your points effectively gain instant value. For example, if you are planning a trip from YYZ to LHR, a standard transfer might require 70,000 points. With a 20% transfer bonus, that same redemption requires significantly fewer points from your bank account, leaving you with a surplus for your next family vacation. Always check your email for targeted offers and keep an eye on the PointsPlan dashboard to see if your specific bank card is eligible for a current promotion before you initiate a transfer."
+            },
+            {
+                "heading": "Strategic Timing for RBC Avion and Amex",
+                "body": "Not all points are created equal, and timing your transfer is just as important as how you earn them. RBC Avion often runs targeted transfer bonuses, and Amex Canada frequently partners with Aeroplan for promotional windows. If you are sitting on a stash of points from your Amex Cobalt or Scotiabank Ultimate package, resist the urge to transfer them immediately for a last-minute booking unless you have factored in potential bonus windows. If you aren't in a rush, holding your points until a bonus is announced can turn a modest balance into a business-class ticket. Remember, once points are moved to Aeroplan, they cannot be moved back to your bank, so only transfer when you have a specific flight in mind."
+            },
+            {
+                "heading": "Maximizing Everyday Spend for Aeroplan Redemptions",
+                "body": "While waiting for bonuses is smart, your earning strategy should remain consistent. Use your Amex Cobalt for 5x points at grocery stores like Sobeys or Metro, and ensure your Rogers Red card is used for your monthly bills to collect consistent rewards. By stacking these everyday multipliers with occasional transfer bonuses, you accelerate your path to a lie-flat seat. For families, this means the difference between paying full price for a flight to Tokyo from YVR and using points to cover the base fare while only paying taxes and fees. Focus on consistent, high-multiplier earning rather than chasing complex churns, and let the transfer bonuses act as the final boost that makes your travel dreams affordable."
+            }
+        ]
+    },
+    {
         "slug": "best-aeroplan-transfer-partner-sweet-spots-toronto-vancouver",
         "title": "Best Aeroplan Transfer Partner Sweet Spots from Toronto and Vancouver",
         "excerpt": "Discover how Canadians in Toronto and Vancouver can maximize Amex Membership Rewards points by transferring 1:1 to Aeroplan for high-value flights.",
