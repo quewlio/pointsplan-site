@@ -79,6 +79,36 @@ window.POINTSPLAN_DATA = {
 
   articles: [
     {
+        "slug": "weekly-canadian-credit-card-aeroplan-transfer-bonus-roundup",
+        "title": "Weekly Canadian Credit Card & Aeroplan Transfer Bonus Roundup",
+        "excerpt": "Maximize your everyday Canadian spending with the latest Amex Membership Rewards transfer bonuses and grocery multipliers to turn everyday purchases into flights.",
+        "category": "Card Strategy",
+        "readTime": "4 min read",
+        "publishedDate": "Dec 28, 2026",
+        "featured": true,
+        "relatedCardId": "amex-cobalt",
+        "sections": [
+            {
+                "heading": "Amex Membership Rewards and Aeroplan Sweet Spots",
+                "body": "Most Canadians leave thousands of points on the table by redeeming for simple statement credits at a low 1 cent per point. Transferring those exact same Amex Membership Rewards points 1:1 to Aeroplan changes the math entirely, turning a basic $500 flight credit into a 
+
+  articles: [,400 lie-flat Business Class seat from YYZ to LHR. When a 15% to 30% transfer bonus drops, that value stretches even further without needing to spend an extra dollar. You simply route your everyday dining and grocery spending through cards like the American Express Cobalt, accumulate flexible points rapidly, and wait for the ideal transfer window to book your next family vacation."
+            },
+            {
+                "heading": "Maximizing Grocery and Everyday Multipliers",
+                "body": "Earning enough points for a family trip does not require high spending or complicated card churning. By using the Amex Cobalt card at Canadian grocery stores like Sobeys, Metro, and local grocers that code properly, you earn 5x points per dollar spent. If your household spends $800 a month on groceries, that routine purchase alone yields 4,000 points monthly, totaling 48,000 points a year. Stack those earnings with partner portals like Aeroplan eStore when shopping online for clothes or household goods at retailers like Apple or Indigo, and your balance grows passively in the background while you handle normal weekly routines."
+            },
+            {
+                "heading": "Banking Incentives and Everyday Ecosystems",
+                "body": "Credit cards are only part of the Canadian points puzzle. Pairing your daily spenders with high-value banking bundles like the Scotiabank Ultimate Package can waive everyday account fees while netting you a massive welcome bonus of Scene+ points. You can then apply those Scene+ points directly toward travel bookings, car rentals, or everyday grocery bills at Empire-banner stores like Sobeys and Safeway. Similarly, integrating Wealthsimple products for your everyday savings and investing keeps your finances streamlined while you focus on earning rewards. Keeping your financial ecosystem simple helps you track points without getting overwhelmed by complex redemption rules."
+            },
+            {
+                "heading": "Turning Balance Into Actual Family Travel",
+                "body": "The biggest trap in the points hobby is hoarding balances for a hypothetical trip of a lifetime that never happens. Simplify your redemption strategy by booking economy flights for shorter family getaways or using Aeroplan's predictable zone-based chart for flights from YVR to NRT. Aeroplan's family sharing feature also lets you pool points together with your partner and children, making those higher redemption thresholds much easier to reach. Focus on reducing your out-of-pocket costs for flights and hotels this year rather than holding out endlessly for first-class perfection, and start enjoying the practical travel benefits your everyday spending has already earned you."
+            }
+        ]
+    },
+    {
         "slug": "best-aeroplan-transfer-partner-sweet-spots-toronto-vancouver",
         "title": "Best Aeroplan Transfer Partner Sweet Spots from Toronto and Vancouver",
         "excerpt": "Discover how Canadians in Toronto and Vancouver can maximize Amex Membership Rewards points by transferring 1:1 to Aeroplan for high-value flights.",
