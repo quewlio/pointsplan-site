@@ -79,6 +79,34 @@ window.POINTSPLAN_DATA = {
 
   articles: [
     {
+        "slug": "best-credit-cards-to-use-at-costco",
+        "title": "Best Credit Cards to Use at Costco Canada",
+        "excerpt": "Costco is notoriously picky about credit cards, but you can still maximize your everyday spending on groceries and gas without leaving valuable points or cash back on the table.",
+        "category": "card strategy",
+        "readTime": "4 mins",
+        "publishedDate": "Dec 31, 2026",
+        "featured": true,
+        "relatedCardId": "rogers mastercard",
+        "sections": [
+            {
+                "heading": "The Costco Network Restriction Reality",
+                "body": "If you walk into a Canadian Costco warehouse or shop online at Costco.ca, you need to know one major rule: Costco only accepts Mastercard for credit card payments. That means your favorite Visa cards or American Express travel cards won't work at the register unless you buy digital Costco Shop Cards online beforehand. If you want a seamless checkout experience without extra steps, you need a dedicated Canadian Mastercard in your wallet that earns a strong return on everyday wholesale shopping and gas."
+            },
+            {
+                "heading": "Maximizing Returns with the Rogers Red Mastercard",
+                "body": "The Rogers Red Mastercard is arguably the most practical everyday card for Costco shoppers who also use Rogers, Fido, or Shaw services. It earns an unlimited 2 percent cash back on all eligible everyday purchases, including your massive Costco grocery hauls. If you redeem that cash back against eligible Rogers services, the earn rate jumps to 3 percent. Since Costco grocery spending can easily add up to hundreds of dollars a month for a young family, earning 2 to 3 percent back on those essential purchases without paying an annual fee is a massive win for your household budget."
+            },
+            {
+                "heading": "Earning Scene+ Points at Wholesale Prices",
+                "body": "While Scotiabank and other issuers don't have a direct co-branded Costco card, you can still leverage alternative grocery strategies for your other weekly runs. If your household shops at Sobeys, Metro, or Loblaws for items you do not buy in bulk at Costco, cards like the Scotiabank Gold American Express earn up to 5x Scene+ points per dollar. You can then easily redeem those points for travel rewards or everyday grocery credits, keeping your overall family travel goals on track while you handle the weekly meal prep and household necessities."
+            },
+            {
+                "heading": "The Gift Card Workaround for Travel Points",
+                "body": "If you are dead-set on using American Express Membership Rewards or Visa points for your next family flight to Europe or Asia, there is a simple workaround for Costco. You can purchase digital Costco Shop Cards on Costco.ca using any accepted credit card online, including your Amex or Visa rewards cards. This allows you to stack your rewards card multiplier on online purchases while funding your in-warehouse grocery runs. It takes an extra five minutes before your warehouse trip, but it bridges the gap between wholesale savings and your dream travel redemptions."
+            }
+        ]
+    },
+    {
         "slug": "weekly-canadian-credit-card-aeroplan-transfer-bonus-roundup",
         "title": "Weekly Canadian Credit Card & Aeroplan Transfer Bonus Roundup",
         "excerpt": "Maximize your everyday Canadian spending with the latest Amex Membership Rewards transfer bonuses and grocery multipliers to turn everyday purchases into flights.",
